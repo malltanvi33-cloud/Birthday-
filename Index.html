@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Reel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ff4d6d, #ff8fab);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.reel {
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.countdown {
+  font-size: 64px;
+  margin-top: 140px;
+  animation: pulse 1s infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+p {
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+.cake {
+  width: 240px;
+  margin: 50px auto 0;
+  position: relative;
+}
+
+.layer {
+  width: 240px;
+  height: 55px;
+  border-radius: 14px;
+  margin: 0 auto;
+}
+
+.top {
+  background: #ffd6e8;
+}
+
+.mid {
+  background: #ff85a2;
+}
+
+.bottom {
+  background: #ff477e;
+}
+
+.drip {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 240px;
+  height: 20px;
+  background: #fff1c1;
+  border-radius: 0 0 16px 16px;
+}
+
+.drip::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  width: 20px;
+  height: 25px;
+  background: #fff1c1;
+  border-radius: 0 0 10px 10px;
+}
+
+.drip::before {
+  content: "";
+  position: absolute;
+  right: 40px;
+  width: 16px;
+  height: 22px;
+  background: #fff1c1;
+  border-radius: 0 0 10px 10px;
+}
+
+.candle {
+  width: 12px;
+  height: 40px;
+  background: linear-gradient(#ffffff, #ffe5ec);
+  position: absolute;
+  top: -45px;
+  left: 114px;
+  border-radius: 6px;
+}
+
+.flame {
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, #ffd166, #ff7a00);
+  border-radius: 50%;
+  position: absolute;
+  top: -18px;
+  left: -2px;
+  animation: flicker 0.3s infinite alternate;
+}
+
+.blow {
+  animation: blowout 0.6s forwards;
+}
+
+.tap {
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.end {
+  position: absolute;
+  bottom: 90px;
+  width: 100%;
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+.emoji {
+  position: absolute;
+  top: -30px;
+  font-size: 24px;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); }
+  to { transform: scale(1.25); }
+}
+
+@keyframes blowout {
+  to { transform: scale(0); opacity: 0; }
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5a1f7b5d9b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="reel">
+
+  <div id="count" class="countdown">3</div>
+
+  <div id="content" class="hidden">
+    <h1>Happy Birthday 🎂</h1>
+    <h2>Jasjit Sodhi</h2>
+    <p>My man. My handsome.</p>
+
+    <div class="cake">
+      <div class="layer top"></div>
+      <div class="drip"></div>
+      <div class="layer mid"></div>
+      <div class="layer bottom"></div>
+
+      <div class="candle">
+        <div class="flame" id="flame"></div>
+      </div>
+    </div>
+
+    <p class="tap">Tap to blow candle 💨</p>
+  </div>
+
+  <div id="end" class="end">
+    Forever yours ❤️  
+    Your gurl ❤️
+  </div>
+
+</div>
+
+<script>
+let count = 3
+const countEl = document.getElementById("count")
+const content = document.getElementById("content")
+const flame = document.getElementById("flame")
+const end = document.getElementById("end")
+const music = document.getElementById("music")
+
+const timer = setInterval(() => {
+  count--
+  countEl.innerText = count
+  if (count === 0) {
+    clearInterval(timer)
+    countEl.style.display = "none"
+    content.classList.remove("hidden")
+    music.play()
+  }
+}, 1000)
+
+document.body.addEventListener("click", () => {
+  flame.classList.add("blow")
+  end.style.opacity = "1"
+})
+
+function emojiRain() {
+  const e = document.createElement("div")
+  e.className = "emoji"
+  e.innerHTML = Math.random() > 0.5 ? "💖" : "😘"
+  e.style.left = Math.random() * 100 + "vw"
+  document.body.appendChild(e)
+
+  setTimeout(() => {
+    e.remove()
+  }, 6000)
+}
+
+setInterval(emojiRain, 400)
+</script>
+
+</body>
+</html>>
